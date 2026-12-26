@@ -47,7 +47,7 @@ function render(d){
   $('deadline').textContent=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',timeZone:'UTC'}).format(new Date(d.endDate+'T00:00:00Z')).replace('.','').replace(' de ',' ').toUpperCase();
   const remaining=Math.max(0,Math.round((dateNum(d.endDate)-dateNum(dateInLisbon()))/dayMs));
   $('countdown').textContent=Number.isFinite(remaining)?(remaining===0?'Prazo final':remaining+' dias'):'Até 17 jan';
-  $('lastUpdated').textContent=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',timeZone:'UTC'}).format(new Date(d.updatedAt+'T00:00:00Z')).replace('.','').toUpperCase();
+  $('lastUpdated').textContent='';$('lastUpdated').hidden=true;
 }
 
 // Acesso somente de leitura. O token nunca é enviado a outro destino.
@@ -74,6 +74,5 @@ $('accessForm').addEventListener('submit',async e=>{
   catch(err){accessError.textContent=err.message||'Falha de conexão.';}
   finally{button.disabled=false;}
 });
-async function refresh(){if(!token||refreshing)return;refreshing=true;try{render(await readProgress(token));connected();}catch(err){console.warn('Dados privados indisponíveis');if([401,403,404].includes(err.status)){token='';try{localStorage.removeItem(TOKEN_KEY);}catch{}disconnected();$('lastUpdated').textContent='ACESSO EXPIRADO';}else{$('lastUpdated').textContent='SEM CONEXÃO';}}finally{refreshing=false;}}
+async function refresh(){if(!token||refreshing)return;refreshing=true;try{render(await readProgress(token));connected();}catch(err){console.warn('Dados privados indisponíveis');if([401,403,404].includes(err.status)){token='';try{localStorage.removeItem(TOKEN_KEY);}catch{}disconnected();$('lastUpdated').textContent='ACESSO EXPIRADO';$('lastUpdated').hidden=false;}else{$('lastUpdated').textContent='SEM CONEXÃO';$('lastUpdated').hidden=false;}}finally{refreshing=false;}}
 if(token)refresh();else disconnected();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(()=>{if(!document.hidden)refresh()},60000);
-
