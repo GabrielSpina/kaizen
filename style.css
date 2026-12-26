@@ -10,3 +10,30 @@
 @media(max-height:700px){.hero-art{inset:42px 0 0}}
 
 .access-button{margin-top:5px;border:1px solid #d5b68c7a;background:#121723ba;color:#f0d7b4;border-radius:4px;padding:5px 8px;cursor:pointer;font:700 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.15;letter-spacing:0}.access-button:focus-visible,dialog button:focus-visible,dialog a:focus-visible{outline:2px solid #f1b66e;outline-offset:3px}dialog{border:1px solid #d5b68c77;border-radius:15px;background:#121a28;color:#f5f2ee;max-width:330px;width:calc(100% - 34px);padding:24px;box-shadow:0 12px 50px #000b}dialog::backdrop{background:#03060bcc;backdrop-filter:blur(5px)}dialog form{display:flex;flex-direction:column;gap:14px}dialog h2{color:#f1b66e;font-size:23px;margin:0}dialog p{margin:0;color:#c3ccdb;line-height:1.45;font-size:14px}dialog input{width:100%;padding:12px;border:1px solid #4d596f;background:#080e17;border-radius:6px;color:white;font-size:16px}dialog label{font-size:13px;font-weight:700;color:#e3e7ec}dialog a{color:#e4b575;font-size:13px;text-align:center}dialog .auth-submit,dialog .auth-close{padding:10px;border-radius:6px;font-size:15px;font-weight:750;cursor:pointer}dialog .auth-submit{border:0;color:#15100b;background:#efb76e}dialog .auth-close{background:transparent;color:#c4cbd7;border:1px solid #3c4656}#accessError:empty{display:none}#accessError{color:#f5a48b}
+
+/* Single-row mission rings; the percentage moves with the clockwise progress arc. */
+.rank-card{width:min(43%,154px);padding:0;margin-top:8px;border:0;background:none;box-shadow:none;backdrop-filter:none;border-radius:0}
+.belt{height:23px;border:1px solid #e6decb7d;border-radius:3px;box-shadow:0 3px 14px #000b,inset 0 2px 3px #ffffff18,inset 0 -3px 5px #0008}
+.belt-fabric{background:repeating-linear-gradient(0deg,#ffffff19 0 1px,#00000026 1px 3px)}
+.stripe-panel{width:37%;padding:3px 4px;justify-content:flex-end;gap:3px;background:repeating-linear-gradient(0deg,#292c34 0 1px,#11131b 1px 3px)}
+.stripe-panel i{width:5px;flex-shrink:0;opacity:0}
+.stripe-panel i.earned{opacity:1;background:#fcf5de}
+.screen[data-rank="4"] .stripe-panel{background:repeating-linear-gradient(0deg,#a82729 0 1px,#7b1b20 1px 3px)}
+.missions{padding:13px 10px calc(11px + env(safe-area-inset-bottom,0px))}
+.section-head{margin:0 4px 14px}
+.goal-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.goal{--marker-x:50%;--marker-y:5%;gap:8px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:0;min-width:0;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.goal::before{display:none}
+.ring{width:min(calc(100% - 12px),80px);aspect-ratio:1;flex:none;box-shadow:0 0 10px #0009;background:conic-gradient(var(--accent) var(--progress),#30384a 0)}
+.ring::before{inset:5px;background:radial-gradient(circle at 50% 45%,#202838,#101623 80%)}
+.ring-core{gap:0;display:grid;place-items:center;line-height:1;position:relative;padding:0 7px;text-align:center}
+.ring-core h2{color:#f4f6fa;font-weight:840;font-size:clamp(10px,3.15vw,13px);line-height:1.04;letter-spacing:-.04em;margin:0;text-wrap:balance;max-width:100%}
+.ring-progress{position:absolute;z-index:2;left:var(--marker-x);top:var(--marker-y);transform:translate(-50%,-50%);white-space:nowrap;line-height:1.1;border:1px solid var(--accent);border-radius:8px;background:#111827;color:var(--accent);font-weight:850;font-size:10px;font-variant-numeric:tabular-nums;letter-spacing:-.06em;padding:2px 3px;min-width:18px;text-align:center;box-shadow:0 1px 5px #000a}
+.goal-metric{width:100%;text-align:center;line-height:1.15;white-space:nowrap;font-size:13px;font-weight:850;color:#f4f6fa;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.metric-unit{font-size:10px;color:#b8c2d0;font-weight:650}
+.metric-book{font-size:11px;letter-spacing:-.025em}
+.goal-metric small{display:block;color:var(--accent);font-size:10px;font-weight:700;letter-spacing:-.02em;margin-top:4px;white-space:normal;line-height:1.12}
+footer{margin:12px 4px 0}
+@media(max-height:700px){.hero-header{top:calc(env(safe-area-inset-top,0px) + 10px)}.rank-card{margin-top:5px;padding:0}.belt{height:21px}.missions{padding-top:10px}.section-head{margin-bottom:12px}.goal{gap:7px}.ring{width:min(calc(100% - 14px),74px)}footer{margin-top:9px}}
+@media(max-width:360px){.missions{padding-left:6px;padding-right:6px}.goal-grid{gap:3px}.ring{width:min(calc(100% - 10px),74px)}.ring-core h2{font-size:10.5px}.ring-progress{font-size:9px;min-width:16px;padding:2px 2px}.goal-metric{font-size:12px}.metric-book,.metric-unit,.goal-metric small{font-size:9px}}
+
