@@ -42,7 +42,13 @@ function render(d){
   const completion = clamp((healthConsistency+reading+study+run)/4);
   const level=Math.min(24,Math.floor(completion*24+1e-8));
   const rank=Math.floor(level/5), stripes=level%5;
-  $('screen').dataset.rank=String(rank);
+  const screen=$('screen');
+  screen.dataset.rank=String(rank);
+  screen.dataset.stripes=String(stripes);
+  screen.dataset.level=String(level);
+  // Every degree increases energy strength; color changes at the next belt.
+  screen.style.setProperty('--stage-power', (level===0?0:.28+(level-1)*.027).toFixed(3));
+  screen.style.setProperty('--spark-extra', (level/24*.82).toFixed(3));
   $('belt').setAttribute('aria-label','Faixa '+rankNames[rank]+', '+(stripes===0?'sem graus':stripes+' graus'));
   document.querySelectorAll('.stripe-panel i').forEach((el,i)=>el.classList.toggle('earned',i<stripes));
   $('deadline').textContent=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'short',timeZone:'UTC'}).format(new Date(d.endDate+'T00:00:00Z')).replace('.','').replace(' de ',' ').toUpperCase();

@@ -47,3 +47,64 @@ footer{margin:12px 4px 0}
 .mission #lastUpdated[hidden]{display:none}
 @media(max-height:700px){.hero-caption{bottom:11px}.missions{padding-top:13px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:360px){.missions{padding-left:6px;padding-right:6px}}
+
+/* Progressive anime lighting: the original character artwork remains unchanged.
+   One stage per belt/stripe combination, derived solely from confirmed progress. */
+.screen {
+  --energy-rgb:255,211,145;
+  --spark-extra:0;
+  --stage-power:0;
+}
+.screen[data-rank="1"] {--energy-rgb:93,160,255}
+.screen[data-rank="2"] {--energy-rgb:184,111,255}
+.screen[data-rank="3"] {--energy-rgb:244,147,87}
+.screen[data-rank="4"] {--energy-rgb:255,204,106}
+.screen[data-level] .hero-art {
+  transform:scale(calc(1.015 + var(--stage-power)*.019));
+  filter:saturate(calc(.96 + var(--stage-power)*.16)) contrast(calc(1.02 + var(--stage-power)*.11)) brightness(calc(1 + var(--stage-power)*.045));
+}
+.screen[data-level] .aurora {
+  isolation:isolate;mix-blend-mode:screen;opacity:min(.94,calc(var(--stage-power)*1.12));
+  background:
+    radial-gradient(ellipse at -7% 47%,rgba(var(--energy-rgb),.96),rgba(var(--energy-rgb),.18) 30%,transparent 57%),
+    radial-gradient(ellipse at 108% 47%,rgba(var(--energy-rgb),.92),rgba(var(--energy-rgb),.18) 30%,transparent 57%),
+    radial-gradient(ellipse at 50% 93%,rgba(var(--energy-rgb),.25),transparent 52%);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 10%,#000 28%,#000 79%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 10%,#000 28%,#000 79%,transparent 100%);
+  transition:opacity .85s,background .85s;
+}
+.screen[data-level] .aurora::before,
+.screen[data-level] .aurora::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  transition:opacity .8s;
+}
+.screen[data-level] .aurora::before {
+  /* Glowing embers at the perimeter and behind the shoulders, not over the face. */
+  background:
+    radial-gradient(circle at 13% 43%,#fff5d5 0 1px,rgba(var(--energy-rgb),.9) 1.5px,transparent 4px),
+    radial-gradient(circle at 83% 38%,#fff5d5 0 1px,rgba(var(--energy-rgb),.8) 1.5px,transparent 4.5px),
+    radial-gradient(circle at 7% 60%,#fff5d5 0 1.5px,rgba(var(--energy-rgb),.9) 2px,transparent 5px),
+    radial-gradient(circle at 92% 61%,#fff5d5 0 1.5px,rgba(var(--energy-rgb),.9) 2px,transparent 5px),
+    radial-gradient(circle at 17% 72%,#fff5d5 0 1px,rgba(var(--energy-rgb),.85) 2px,transparent 5px),
+    radial-gradient(circle at 77% 71%,#fff5d5 0 1px,rgba(var(--energy-rgb),.85) 2px,transparent 5px),
+    radial-gradient(circle at 5% 33%,rgba(var(--energy-rgb),.9) 0 1px,transparent 3.5px),
+    radial-gradient(circle at 95% 78%,rgba(var(--energy-rgb),.9) 0 1px,transparent 4px);
+  opacity:min(1,calc(.55 + var(--stage-power)*.48));
+}
+.screen[data-level] .aurora::after {
+  /* New motes and thin energy rays unlock as stripes accumulate. */
+  background:
+    radial-gradient(ellipse 1.4px 15px at 9% 51%,rgba(var(--energy-rgb),.98),transparent),
+    radial-gradient(ellipse 1.4px 13px at 91% 55%,rgba(var(--energy-rgb),.98),transparent),
+    radial-gradient(ellipse 1.6px 21px at 4% 72%,rgba(var(--energy-rgb),.85),transparent),
+    radial-gradient(ellipse 1.6px 22px at 96% 70%,rgba(var(--energy-rgb),.85),transparent),
+    radial-gradient(circle at 23% 34%,#fff9e4 0 1px,rgba(var(--energy-rgb),.8) 1.5px,transparent 4px),
+    radial-gradient(circle at 78% 27%,#fff9e4 0 1px,rgba(var(--energy-rgb),.8) 1.5px,transparent 4px),
+    radial-gradient(circle at 5% 47%,#fff9e4 0 1.5px,rgba(var(--energy-rgb),.9) 2px,transparent 6px),
+    radial-gradient(circle at 95% 45%,#fff9e4 0 1.5px,rgba(var(--energy-rgb),.9) 2px,transparent 6px),
+    radial-gradient(circle at 15% 80%,#fff9e4 0 1.5px,rgba(var(--energy-rgb),.9) 2px,transparent 6px),
+    radial-gradient(circle at 85% 84%,#fff9e4 0 1.5px,rgba(var(--energy-rgb),.9) 2px,transparent 6px);
+  opacity:min(1,calc(var(--stage-power)*.3 + var(--spark-extra)));
+}
+.screen[data-level="0"] .aurora {opacity:0}
+@media(prefers-reduced-motion:reduce){.screen[data-level] .aurora,.screen[data-level] .aurora::before,.screen[data-level] .aurora::after,.screen[data-level] .hero-art{transition:none}}
