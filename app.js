@@ -23,6 +23,7 @@ function render(d){
   const reading = d.reading.percent===null ? 0 : clamp(d.reading.percent/100);
   const studyDays = validDates(d.study.completedDates).length;
   const study = clamp(studyDays/days);
+  // Maior distância de uma corrida contínua com conforto; nunca a soma das corridas.
   const run = d.run.longestComfortableKm===null ? 0 : clamp(d.run.longestComfortableKm/d.run.goalKm);
   $('healthValue').textContent=num(d.health.currentKg);
   $('healthStatus').textContent=checkins+'/'+d.health.plannedCheckIns+' check-ins';
@@ -33,8 +34,8 @@ function render(d){
   $('studyStatus').textContent=studyDays===days?'Concluído':'Aula diária';
   ring('study',study,'Curso OpenAI: '+studyDays+' de '+days+' dias');
   $('runValue').textContent=d.run.longestComfortableKm===null?'—':num(d.run.longestComfortableKm);
-  $('runStatus').textContent=run>=1?'Concluído':'Meta 5 km';
-  ring('run',run,'Corrida: '+(d.run.longestComfortableKm===null?'distância a confirmar':num(d.run.longestComfortableKm)+' km')+'; meta 5 km',d.run.longestComfortableKm!==null);
+  $('runStatus').textContent=run>=1?'Concluído':'5 km seguidos';
+  ring('run',run,'Corrida: '+(d.run.longestComfortableKm===null?'distância contínua a confirmar':num(d.run.longestComfortableKm)+' km contínuos')+'; meta 5 km ininterruptos',d.run.longestComfortableKm!==null);
   // Graduation rewards confirmed consistency, not a change in body weight.
   // Initial health check-in is a baseline; it does not grant a stripe.
   const healthConsistency = clamp((checkins-1)/Math.max(1,d.health.plannedCheckIns-1));

@@ -8,7 +8,7 @@ Gere um token fine-grained no GitHub, restrito exclusivamente ao repositório `k
 
 ## Atualizações
 
-Informe as conquistas na conversa. O assistente atualiza `progress.json` no repositório privado conforme AGENTS.md; o app relê os dados ao abrir, voltar à tela, ou a cada minuto enquanto aberto. A graduação recompensa constância, não perda de peso. O marcador de corrida considera distância confirmada com conforto. Nenhum dado pessoal é enviado à interface pública.
+Informe as conquistas na conversa. O assistente atualiza `progress.json` no repositório privado conforme AGENTS.md; o app relê os dados ao abrir, voltar à tela, ou a cada minuto enquanto aberto. A graduação recompensa constância, não perda de peso. O marcador de corrida considera a maior distância de uma única corrida contínua, sem pausas ou caminhada, confirmada com conforto; a meta é correr 5 km ininterruptamente, nunca acumulando trechos de corridas diferentes. Nenhum dado pessoal é enviado à interface pública.
 
 ## Publicação
 
