@@ -12,7 +12,7 @@ Informe as conquistas na conversa. O assistente atualiza `progress.json` no repo
 
 ## Evolução visual — regra permanente
 
-Cada novo grau e mudança de faixa deve desbloquear uma ilustração diferente do mesmo personagem (postura, kimono e/ou bandagens), além de quaisquer efeitos visuais. A graduação automática seleciona o retrato pelo nível de 0 a 24: `hero.png` no nível 0 e `art/hero-NN.jpg` nos níveis seguintes. Ao adicionar ou substituir retratos, preserve a identidade do personagem e revise o enquadramento no iPhone. Efeitos de aura, zoom ou cor isolados não substituem uma nova ilustração.
+A evolução funciona como um inventário de RPG: em cada grau ou promoção, o personagem ganha ou aprimora uma peça física substancial de roupa ou equipamento, preservando as conquistas anteriores (ou substituindo-as por versões avançadas). O rosto, a expressão, a pose e o enquadramento são mantidos tão próximos quanto possível para evidenciar a evolução do traje. Mudar apenas cor, posição, aura, brilho, zoom ou bordados não constitui evolução. A arte segue a sequência: faixa branca — luvas, arnês, colete e ombreiras; azul — proteção articulada e cintura em camadas; roxa — peças esculpidas, medalhão e manto; marrom — equipamento de veterano em bronze; preta — armadura cerimonial e emblema de mestre. A graduação automática seleciona `hero.png` no nível 0 e `art/rpg/hero-NN.jpg` nos demais níveis, de 1 a 24; revise cada retrato para verificar a continuidade e a evolução física dos equipamentos antes de publicar.
 
 ## Publicação
 

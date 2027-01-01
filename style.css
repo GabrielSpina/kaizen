@@ -110,28 +110,28 @@ footer{margin:12px 4px 0}
 @media(prefers-reduced-motion:reduce){.screen[data-level] .aurora,.screen[data-level] .aurora::before,.screen[data-level] .aurora::after,.screen[data-level] .hero-art{transition:none}}
 
 
-/* Each graduation selects a DISTINCT portrait; effects are secondary. */
-.screen[data-level="1"] .hero-art { background-image:url('art/hero-01.jpg'),url('hero.png'); }
-.screen[data-level="2"] .hero-art { background-image:url('art/hero-02.jpg'),url('hero.png'); }
-.screen[data-level="3"] .hero-art { background-image:url('art/hero-03.jpg'),url('hero.png'); }
-.screen[data-level="4"] .hero-art { background-image:url('art/hero-04.jpg'),url('hero.png'); }
-.screen[data-level="5"] .hero-art { background-image:url('art/hero-05.jpg'),url('hero.png'); }
-.screen[data-level="6"] .hero-art { background-image:url('art/hero-06.jpg'),url('hero.png'); }
-.screen[data-level="7"] .hero-art { background-image:url('art/hero-07.jpg'),url('hero.png'); }
-.screen[data-level="8"] .hero-art { background-image:url('art/hero-08.jpg'),url('hero.png'); }
-.screen[data-level="9"] .hero-art { background-image:url('art/hero-09.jpg'),url('hero.png'); }
-.screen[data-level="10"] .hero-art { background-image:url('art/hero-10.jpg'),url('hero.png'); }
-.screen[data-level="11"] .hero-art { background-image:url('art/hero-11.jpg'),url('hero.png'); }
-.screen[data-level="12"] .hero-art { background-image:url('art/hero-12.jpg'),url('hero.png'); }
-.screen[data-level="13"] .hero-art { background-image:url('art/hero-13.jpg'),url('hero.png'); }
-.screen[data-level="14"] .hero-art { background-image:url('art/hero-14.jpg'),url('hero.png'); }
-.screen[data-level="15"] .hero-art { background-image:url('art/hero-15.jpg'),url('hero.png'); }
-.screen[data-level="16"] .hero-art { background-image:url('art/hero-16.jpg'),url('hero.png'); }
-.screen[data-level="17"] .hero-art { background-image:url('art/hero-17.jpg'),url('hero.png'); }
-.screen[data-level="18"] .hero-art { background-image:url('art/hero-18.jpg'),url('hero.png'); }
-.screen[data-level="19"] .hero-art { background-image:url('art/hero-19.jpg'),url('hero.png'); }
-.screen[data-level="20"] .hero-art { background-image:url('art/hero-20.jpg'),url('hero.png'); }
-.screen[data-level="21"] .hero-art { background-image:url('art/hero-21.jpg'),url('hero.png'); }
-.screen[data-level="22"] .hero-art { background-image:url('art/hero-22.jpg'),url('hero.png'); }
-.screen[data-level="23"] .hero-art { background-image:url('art/hero-23.jpg'),url('hero.png'); }
-.screen[data-level="24"] .hero-art { background-image:url('art/hero-24.jpg'),url('hero.png'); }
+/* RPG inventory progression: each graduation unlocks new physical clothing/equipment; effects are secondary. */
+.screen[data-level="1"] .hero-art { background-image:url('art/rpg/hero-01.jpg'),url('hero.png'); }
+.screen[data-level="2"] .hero-art { background-image:url('art/rpg/hero-02.jpg'),url('hero.png'); }
+.screen[data-level="3"] .hero-art { background-image:url('art/rpg/hero-03.jpg'),url('hero.png'); }
+.screen[data-level="4"] .hero-art { background-image:url('art/rpg/hero-04.jpg'),url('hero.png'); }
+.screen[data-level="5"] .hero-art { background-image:url('art/rpg/hero-05.jpg'),url('hero.png'); }
+.screen[data-level="6"] .hero-art { background-image:url('art/rpg/hero-06.jpg'),url('hero.png'); }
+.screen[data-level="7"] .hero-art { background-image:url('art/rpg/hero-07.jpg'),url('hero.png'); }
+.screen[data-level="8"] .hero-art { background-image:url('art/rpg/hero-08.jpg'),url('hero.png'); }
+.screen[data-level="9"] .hero-art { background-image:url('art/rpg/hero-09.jpg'),url('hero.png'); }
+.screen[data-level="10"] .hero-art { background-image:url('art/rpg/hero-10.jpg'),url('hero.png'); }
+.screen[data-level="11"] .hero-art { background-image:url('art/rpg/hero-11.jpg'),url('hero.png'); }
+.screen[data-level="12"] .hero-art { background-image:url('art/rpg/hero-12.jpg'),url('hero.png'); }
+.screen[data-level="13"] .hero-art { background-image:url('art/rpg/hero-13.jpg'),url('hero.png'); }
+.screen[data-level="14"] .hero-art { background-image:url('art/rpg/hero-14.jpg'),url('hero.png'); }
+.screen[data-level="15"] .hero-art { background-image:url('art/rpg/hero-15.jpg'),url('hero.png'); }
+.screen[data-level="16"] .hero-art { background-image:url('art/rpg/hero-16.jpg'),url('hero.png'); }
+.screen[data-level="17"] .hero-art { background-image:url('art/rpg/hero-17.jpg'),url('hero.png'); }
+.screen[data-level="18"] .hero-art { background-image:url('art/rpg/hero-18.jpg'),url('hero.png'); }
+.screen[data-level="19"] .hero-art { background-image:url('art/rpg/hero-19.jpg'),url('hero.png'); }
+.screen[data-level="20"] .hero-art { background-image:url('art/rpg/hero-20.jpg'),url('hero.png'); }
+.screen[data-level="21"] .hero-art { background-image:url('art/rpg/hero-21.jpg'),url('hero.png'); }
+.screen[data-level="22"] .hero-art { background-image:url('art/rpg/hero-22.jpg'),url('hero.png'); }
+.screen[data-level="23"] .hero-art { background-image:url('art/rpg/hero-23.jpg'),url('hero.png'); }
+.screen[data-level="24"] .hero-art { background-image:url('art/rpg/hero-24.jpg'),url('hero.png'); }
